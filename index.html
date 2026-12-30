@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07182d">
+<title>표시철 — 임상 데이터와 헬스케어 AI</title>
+<meta name="description" content="표시철의 임상 데이터 관리 경력과 헬스케어 AI·AX 솔루션 기획, 데이터 분석 프로젝트를 소개합니다.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0b2036;--muted:#516176;--teal:#007868;--mint:#59edd2;--line:#dce4eb;--navy:#07182d}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#fff;word-break:keep-all;overflow-wrap:anywhere;line-height:1.7;letter-spacing:-.035em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}a,button{color:inherit;text-decoration:none}button{background:none;border:0;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit}a:focus-visible,button:focus-visible{outline:3px solid #1da8ec;outline-offset:4px}
+svg{vertical-align:middle;flex:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+.wrap{width:min(1176px,87%);margin:auto}
+.top{background:radial-gradient(ellipse at 76% 57%,#0b3652 0,transparent 52%),linear-gradient(105deg,#061629 5%,#091d36 70%,#06192f);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.nav,.brand,nav,nav a,.actions,.btn,.row,.links,.meta,.foot,.filter,.chips{display:flex;align-items:center}
+.nav{height:78px;justify-content:space-between;position:relative;z-index:2;border-bottom:1px solid #ffffff20}
+.brand{font-size:1.24rem;font-weight:800;gap:11px;letter-spacing:-.04em}
+.brand span{font:600 .82rem Arial,sans-serif;letter-spacing:.08em;color:#b6c6d9;border-left:1px solid #526279;padding-left:15px;margin-left:3px}
+nav{gap:36px;font-size:.96rem;font-weight:600;color:#e1e9f1}nav a{gap:8px}
+nav a:hover,.brand:hover{color:var(--mint);text-decoration:none}
+.gh{padding:7px 16px;border:1px solid #9eb1c660;border-radius:8px;letter-spacing:0}
+.intro{min-height:480px;display:flex;align-items:center;position:relative;padding-block:74px 87px}
+#helix{position:absolute;top:0;bottom:0;right:-14%;height:100%;width:76%;pointer-events:none;mask-image:linear-gradient(90deg,transparent 2%,#000 24%,#000 83%,transparent)}
+.copy{position:relative;z-index:1}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--mint);font:600 .83rem/1.45 Arial,sans-serif;letter-spacing:.155em}
+.kicker:before{content:"";width:32px;height:2px;background:currentColor}
+h1{font-size:clamp(2.7rem,4.45vw,4.25rem);line-height:1.22;letter-spacing:-.075em;margin:22px 0 24px;font-weight:800}
+h1 em{color:var(--mint);font-style:normal}
+.intro p{font-size:clamp(1rem,1.3vw,1.125rem);color:#c4d3e2;line-height:1.8;letter-spacing:-.035em}
+.actions{gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{justify-content:center;gap:9px;border-radius:9px;padding:12px 22px;font-weight:700;transition:background .2s,transform .2s}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.primary{background:var(--mint);color:#062631}.primary:hover{background:#90ffe6}
+.secondary{border:1px solid #607188;color:white}.secondary:hover{background:#ffffff13}
+.section{padding-block:75px}
+#projects{padding-top:60px}
+.row{justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:29px}
+h2{font-size:clamp(1.9rem,2.75vw,2.55rem);line-height:1.2;letter-spacing:-.065em}
+h2 small{font-size:1rem;color:var(--teal);letter-spacing:0;vertical-align:super;margin-left:9px}
+.filter{gap:6px;flex-wrap:wrap}
+.filter button{padding:8px 18px;color:#526173;font-size:.94rem;font-weight:600;border-radius:30px}
+.filter button:hover{background:#eaf2f6}
+.filter [aria-pressed=true],.filter [aria-pressed=true]:hover{color:white;background:#0b223c}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;background:white;display:flex;flex-direction:column;transition:box-shadow .22s,transform .22s,border-color .22s}
+.card:hover{box-shadow:0 12px 32px #18375312;border-color:#b9cbd7;transform:translateY(-4px)}
+.art{width:100%;aspect-ratio:2.15;position:relative;overflow:hidden}
+.art svg{display:block;width:100%;height:100%}
+.badge{position:absolute;left:17px;top:15px;background:#ffffffde;padding:4px 10px;border-radius:6px;font-size:.8rem;color:#19384f;font-weight:700;letter-spacing:-.02em}
+.desc{display:flex;flex-direction:column;flex:1;align-items:flex-start;padding:22px;width:100%}
+.meta{gap:7px;font-size:.86rem;color:var(--teal);font-weight:700;margin-bottom:6px}
+.title{font-size:1.31rem;font-weight:800;line-height:1.42;letter-spacing:-.055em}
+.summary{margin-top:9px;color:var(--muted);font-size:1rem;line-height:1.65}
+.chips{gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:22px}
+.chips span{background:#f2f5f8;color:#465970;padding:3px 9px;font-size:.82rem;border-radius:5px;letter-spacing:-.01em}
+.alt{background:#f3f7fa}
+.cols{display:grid;grid-template-columns:1fr 1.65fr;gap:8%}
+.stat{line-height:1.3;font-size:1.22rem;font-weight:700;margin:24px 0 12px;letter-spacing:-.05em}
+.stat strong{color:var(--teal);font-size:1.85rem}
+.muted,.job p{color:var(--muted)}
+.job{display:grid;grid-template-columns:150px 1fr;gap:18px;border-bottom:1px solid #d1dce4;padding:22px 0}.job:first-child{padding-top:0}.job time{font:600 .96rem/1.9 Arial,sans-serif;letter-spacing:0;color:#47647c}
+h3{font-size:1.18rem;letter-spacing:-.045em;line-height:1.5}
+.job p{margin-top:6px}
+.research{margin-top:25px}.research a,.textlink{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.research a{display:block;margin-top:12px}
+.skills{display:grid;gap:24px}.skills p{margin-top:6px;color:var(--muted)}
+footer{background:var(--navy);color:#fff;padding:50px 0}
+.foot,.links{justify-content:space-between;gap:24px;flex-wrap:wrap}
+.links a{display:flex;align-items:center;gap:8px;letter-spacing:0}
+.links a:hover{color:var(--mint)}
+.foot p{color:#b9cadc;margin-top:7px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1020px){.wrap{width:90%}.cards{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr 1.55fr;gap:5%}.job{grid-template-columns:1fr;gap:4px}#helix{right:-22%;opacity:.9}.intro{padding-block:62px}.intro p{max-width:450px}.brand span{display:none}nav{gap:24px}}
+@media(max-width:740px){.wrap{width:89%}.nav{height:66px}.brand{gap:7px;font-size:1.1rem}.brand svg{width:29px}nav{gap:16px;font-size:.9rem}.gh{padding:0;border:none}.gh span{display:none}.intro{display:block;min-height:0;padding:55px 0 clamp(210px,51vw,300px)}.intro p{max-width:30em}.intro p br{display:none}h1{font-size:clamp(2.1rem,8.6vw,3.4rem);margin:18px 0;line-height:1.27}.kicker{font-size:.75rem}.actions{margin-top:26px}.btn{font-size:.94rem;padding:11px 17px}#helix{height:clamp(270px,65vw,375px);width:125%;top:auto;bottom:-34px;right:-14%;mask-image:linear-gradient(transparent,#000 24%)}.section,#projects{padding-block:46px}.row{gap:18px;margin-bottom:21px}.filter{gap:4px}.filter button{padding:7px 13px;font-size:.89rem}.cards{gap:18px}.cols{display:block}.cols>div+div{margin-top:30px}.links{gap:14px}.foot{gap:20px}.desc{padding:19px}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.title{font-size:1.28rem}dialog{max-height:94dvh}}
+@media(max-width:370px){nav{gap:11px}.gh{display:none}.btn{padding:10px 12px}.filter button{padding:7px 9px}.kicker{letter-spacing:.09em}}
+@media(min-width:741px) and (max-width:900px){#helix{mask-image:linear-gradient(90deg,transparent 35%,#000 66%)}.intro p{max-width:380px}.intro p br{display:none}}
+/* Language and layout */
+.lang{display:flex;align-items:center;gap:6px;font:700 .9rem/1 Arial,sans-serif;min-height:40px;color:var(--mint)}
+.lang:hover{color:white}
+nav{gap:clamp(16px,2.45vw,32px)}
+.intro p{max-width:min(32em,46vw);text-wrap:pretty}
+h1{font-size:clamp(2rem,3.55vw,3.45rem);text-wrap:balance}
+html:lang(en) body{font-family:Inter,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em;word-break:normal}
+html:lang(en) .brand span{display:none}
+html:lang(en) h1{letter-spacing:-.052em;font-size:clamp(2rem,3.55vw,3.45rem);line-height:1.15}
+html:lang(en) :is(.title,h2,h3,.stat){letter-spacing:-.036em}
+html:lang(en) .intro p{letter-spacing:0}
+html:lang(en) .job time{white-space:nowrap}
+.card .zoom{position:absolute;right:16px;top:15px;padding:7px;background:#07182d33;color:#fff;border-radius:50%;border:1px solid #ffffff54;transition:background .25s}
+.art .zoom svg{width:16px;height:16px}
+.card:hover .zoom{background:#07182db3}
+#cards .card:focus-visible{outline-offset:1px}
+.card .meta{display:block}
+@media(max-width:880px){
+ .gh{padding:7px;border:none}.gh span{display:none}
+ nav{gap:16px}.brand{white-space:nowrap}
+}
+@media(max-width:740px){
+ .copy p{max-width:29em}
+ h1{font-size:clamp(1.125rem,5.9vw,2.7rem);line-height:1.34}
+ html:lang(en) h1{font-size:clamp(1.22rem,6.25vw,2.9rem);line-height:1.34}
+ nav{gap:13px}.nav{width:92%}
+ .lang{min-width:30px;justify-content:center}
+}
+@media(max-width:550px){
+ nav .gh,nav .lang svg{display:none}
+ html:lang(en) nav a[href="#skills"]{display:none}
+ nav{font-size:.88rem}
+ .nav .brand{font-size:1rem}
+ html:lang(en) .brand{letter-spacing:-.05em}
+ .lang{border-left:1px solid #ffffff3d;padding-left:11px;min-height:24px}
+}
+@media(max-width:410px){
+ .nav .brand svg{width:24px}nav{gap:10px}
+ html:lang(en) .filter button{padding:7px 8px;font-size:.825rem}
+ html:lang(en) .brand{font-size:.93rem}
+ html:lang(en) nav{gap:9px;font-size:.84rem}
+ html:lang(en) .copy .btn{font-size:.875rem;padding:10px 13px}
+}
+@media(max-width:355px){
+ nav a[href="#skills"],html:lang(en) nav a[href="#career"]{display:none}
+ html:lang(en) .nav .brand{font-size:1rem}
+ .copy .actions{gap:7px}.copy .btn{font-size:.88rem}
+}
+/* Case study */
+dialog{--accent:#1268ad;--tint:#e9f5ff;--other:#69829c;width:min(1080px,94vw);padding:0;margin:auto;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;color:var(--ink);border:0;border-radius:22px;box-shadow:0 24px 110px #00132d35}
+dialog::backdrop{background:#041627af;backdrop-filter:blur(6px)}
+dialog[open]{animation:appear .24s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}}
+.dialogbar,.case-top,.case-nav,.segments,.source-links,.compareline,.metric-row,.key,.keyitem,.moneyline{display:flex;align-items:center}
+.dialogbar{position:sticky;top:0;z-index:2;background:#fffffffa;padding:15px 32px;justify-content:space-between;border-bottom:1px solid #e4ebef;gap:12px}
+.case-top{gap:10px;color:var(--accent);font-size:.93rem;font-weight:750;line-height:1.3}
+.project-mark{width:8px;height:20px;background:var(--accent);border-radius:2px;flex:none}
+.case-nav{gap:4px;white-space:nowrap}
+.subtle,.close{display:grid;place-items:center;min-width:38px;min-height:38px;border-radius:10px;font-weight:650;font-size:.9rem;color:#25415a}
+.subtle{padding-inline:9px}.subtle:hover,.close:hover{background:var(--tint);color:var(--accent)}
+.close{margin-left:12px;background:#eef3f7;border-radius:50%}
+#position{font:600 .86rem/1.2 Arial,sans-serif;color:#527087;min-width:34px;text-align:center}
+#caseLang{font:700 .85rem Arial,sans-serif;color:var(--accent);margin-right:7px}
+#panel{padding:32px 36px 26px}
+.casestudy{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:23px 38px;align-items:start;grid-template-areas:"summary visual" "detail visual" "bottom bottom";grid-template-rows:auto 1fr auto}
+.case-summary{grid-area:summary}.case-text{grid-area:detail}.caveat{grid-area:bottom}
+#project-title{font-size:clamp(1.75rem,2.55vw,2.25rem);line-height:1.24;text-wrap:balance}
+.case-q{color:#3e566b;font-size:1.1rem;line-height:1.62;margin-top:12px;text-wrap:pretty}
+.case-text h3,.caveat h3{font-size:1rem;font-weight:750}
+.case-text h3{margin-bottom:5px}
+.case-text p,.caveat p{color:#42596c;line-height:1.67;text-wrap:pretty}
+.case-text p+h3{margin-top:19px}
+.caveat{display:grid;grid-template-columns:auto 1fr;gap:16px;border-top:1px solid var(--line);padding-top:20px}
+.caveat h3{color:var(--accent);font-size:.94rem;line-height:1.7}
+.caveat p{font-size:.94rem}
+.source-links{flex-wrap:wrap;gap:9px;margin-top:20px}
+.source-links a{font-size:.92rem;font-weight:650;padding:8px 14px;border-radius:9px;color:#213c55;border:1px solid #c9d5de}
+.source-links a:first-child{background:var(--navy);color:white;border-color:var(--navy)}
+.source-links a:hover{border-color:var(--accent);color:white;background:var(--accent);text-decoration:none}
+.visual{grid-area:visual;background:linear-gradient(145deg,var(--tint),#f8fbfd);border:1px solid color-mix(in srgb,var(--accent) 17%,white);border-radius:18px;position:relative;padding:24px;min-width:0;align-self:stretch;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.visual h3{font-size:1.2rem;font-weight:750;line-height:1.38;letter-spacing:-.045em;text-wrap:balance}
+html:lang(en) .visual h3{letter-spacing:-.023em}
+.visual .source{font-size:.82rem;color:#465f74;margin-top:auto;padding-top:19px;line-height:1.5;letter-spacing:-.012em}
+.segments{background:#102f4b0c;border-radius:11px;padding:4px;gap:3px;margin:16px 0 19px}
+.segments button{border-radius:8px;min-height:37px;line-height:1.3;font-weight:650;color:#41576d;flex:1;padding:7px 5px;font-size:.89rem}
+.segments button:hover{color:var(--accent)}
+.segments [aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 2px 6px #122c4714}
+.insight{font-size:.95rem;margin-top:18px;color:#274057;line-height:1.55}
+.insight strong{color:var(--accent)}
+.metric-row{gap:14px;margin:15px 0;flex-wrap:wrap;align-items:baseline;line-height:1.3}
+.metric-row strong{font:700 2.3rem/1.02 Arial,sans-serif;letter-spacing:-.06em;color:var(--accent)}
+.metric-row span{font-size:.98rem;color:#324e63;font-weight:600}
+.key{flex-wrap:wrap;gap:6px 16px;margin:12px 0;color:#40596e;font-size:.88rem}
+.keyitem{gap:6px}.swatch{display:inline-block;width:10px;height:10px;flex-shrink:0;background:var(--swatch);border-radius:3px}
+.plotbox{background:#ffffffc7;border:1px solid #14345512;padding:15px 16px;border-radius:13px}
+.plotbox+.plotbox{margin-top:14px}
+.svgplot{display:block;width:100%;height:auto;font-family:inherit;letter-spacing:-.012em}
+.compareline{justify-content:space-between;gap:14px;font-size:.92rem;color:#324d64}
+.compareline b{flex-shrink:0;font-size:1rem;color:var(--ink)}
+.track{height:13px;border-radius:5px;margin-top:6px;background:#70869a1c;overflow:hidden}
+.track i{display:block;height:100%;border-radius:5px;background:var(--accent)}
+.track+.compareline{margin-top:13px}
+.slope{display:grid;grid-template-columns:5rem minmax(0,1fr) 4.5rem;align-items:center;gap:12px}
+.slope-row{width:100%;text-align:left;min-height:43px;border-radius:7px;font-size:.94rem;font-weight:600;padding:4px 5px}
+.slope-row[aria-pressed=true]{background:var(--tint);color:var(--accent)}
+.slope-row:hover{background:#244c790b}
+.slope-row b{text-align:right;color:var(--accent);font-family:Arial,sans-serif}
+.axis{font:500 .8rem/1.6 Arial,sans-serif;color:#4b6881;padding:0 5px}
+.axis div{display:flex;justify-content:space-between}
+.rail{position:relative;height:2px;background:#dee7ee}
+.rail i{display:block;position:absolute;height:4px;top:-1px;background:var(--accent)}
+.rail i:before,.rail i:after{content:"";position:absolute;width:10px;height:10px;top:-4px;left:-6px;background:var(--other);border:1px solid white;border-radius:50%}
+.rail i:after{background:var(--accent);right:-6px;left:auto}
+.score{margin-top:12px;font-weight:700;font-size:1rem}
+#score-detail p{font-size:.9rem;line-height:1.55;color:#40596e;margin-top:4px}
+.moneyline{font-size:.94rem;justify-content:space-between;gap:8px}
+.moneyline b{white-space:nowrap;font-size:1.02rem}
+.moneyline+.moneyline{margin-top:7px}
+#net .metric-row strong{color:var(--balance);letter-spacing:-.035em}
+#loss{accent-color:var(--accent);width:100%;height:28px;cursor:pointer;margin:10px 0 0}
+#loss:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bidir{height:19px;background:#7189a41f;margin-top:15px;position:relative;border-radius:6px}
+.bidir:before{position:absolute;content:"";top:-4px;bottom:-4px;width:1px;left:50%;background:#435f78;z-index:1}
+.bidir i{position:absolute;display:block;top:0;height:100%;border-radius:4px;background:var(--accent)}
+.bidir-label{display:flex;justify-content:space-between;color:#536a7a;font-size:.84rem;margin-top:6px}
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.ring{--tone:var(--accent);margin:0 auto 10px;border-radius:50%;background:conic-gradient(var(--tone) var(--value),#dfe9ed 0);width:min(90%,136px);aspect-ratio:1;display:grid;place-items:center}
+.ring b{background:white;border-radius:50%;width:79%;aspect-ratio:1;display:grid;place-items:center;font:700 clamp(1.2rem,2vw,1.65rem) Arial,sans-serif;letter-spacing:-.045em}
+.rings small{display:block;color:#51677b;font-size:.85rem;letter-spacing:0}
+.dotmap{display:block;width:100%;margin:auto;max-height:219px}
+.dotkey{width:100%;display:flex;justify-content:space-between;font-size:.88rem;gap:12px}
+.dotkey b{white-space:nowrap}
+.changes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.changes div{padding:12px 10px;background:#fff9;border-radius:10px}
+.changes b,.changes span{display:block}.changes b{font:700 1.6rem Arial,sans-serif;color:var(--accent)}
+.changes span{font-size:.85rem;color:#37526a;line-height:1.4;margin-top:5px}
+.miniplot{display:grid;grid-template-columns:minmax(85px,1fr) 1.6fr 64px;align-items:center;gap:10px;margin:12px 0;font-size:.91rem}
+.miniplot .bidir{margin:0;height:14px}
+.miniplot b{text-align:right}
+@media(max-width:970px){
+ #panel{padding:24px}.casestudy{gap:20px 23px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+ .visual{padding:18px}.plotbox{padding:13px}.dialogbar{padding:12px 24px}
+ .visual .source{margin-top:0}.slope{gap:8px;grid-template-columns:4rem minmax(0,1fr) 4rem}
+ .slope-row{font-size:.87rem}.segments button{font-size:.86rem}.slope-row b{font-size:.85rem}
+ .metric-row strong{font-size:2.1rem}
+}
+@media(max-width:800px){
+ .casestudy{grid-template-columns:1fr;grid-template-areas:"summary" "visual" "detail" "bottom";grid-template-rows:auto}
+ .visual{align-self:start}.caveat{grid-template-columns:1fr;gap:6px}
+ dialog{max-width:620px}.dialogbar{gap:7px;padding:11px 17px}.case-top{font-size:.85rem}
+ .case-nav{gap:0}.case-q{font-size:1.02rem}.close{margin-left:8px}
+ .svgplot{max-width:470px;margin:auto}
+}
+@media(max-width:540px){
+ dialog{border-radius:17px;max-height:95dvh;width:96vw}
+ #panel{padding:19px 15px 22px}
+ .case-top{font-size:.79rem;gap:6px;line-height:1.4}.project-mark{width:5px}
+ .dialogbar{padding:9px 12px}.subtle{font-size:.83rem;min-width:32px;padding-inline:5px}
+ #caseLang{font-size:.8rem;margin:0}#position{font-size:.79rem}
+ .close{min-height:34px;min-width:34px;margin-left:4px}
+ .visual{padding:16px 12px}.visual h3{font-size:1.08rem}.visual .source{padding-top:14px}
+ .plotbox{padding:12px 9px}
+ #project-title{font-size:1.6rem}
+ .slope{grid-template-columns:3.4rem minmax(0,1fr) 3.5rem;gap:7px}
+ .slope-row{padding:4px;font-size:.84rem}.axis{font-size:.77rem}
+ .segments button{font-size:.85rem}.segments{margin:13px 0}
+ .ring b{font-size:clamp(.92rem,4.75vw,1.2rem)}
+ .metric-row{gap:6px 12px}.metric-row strong{font-size:1.94rem}
+ .compareline{font-size:.88rem}.compareline b{font-size:.93rem}
+ .miniplot{font-size:.83rem;gap:6px;grid-template-columns:4.85rem minmax(0,1fr) 3.2rem}
+}
+@media(max-width:366px){.case-top{font-size:.76rem}.project-mark,#position{display:none}.visual{padding:14px 10px}.segments button{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .8a11.46 11.46 0 0 0-3.62 22.34c.57.11.78-.25.78-.55v-2.14c-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.53-2.54-.29-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.04 0 0 .96-.3 3.15 1.18a11.16 11.16 0 0 1 5.74 0c2.19-1.48 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.36-5.23 5.65.41.36.78 1.05.78 2.11v3.16c0 .31.21.67.79.55A11.46 11.46 0 0 0 12 .8Z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></g></symbol>
+</defs></svg>
+<header class="top" id="home">
+<div class="wrap nav">
+<a class="brand" href="#home"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path d="M15 3h6v12h12v6H21v12h-6V21H3v-6h12Z" fill="#59edd2"/><g fill="none" stroke="#07182d" stroke-linejoin="round" stroke-width="1.8"><path d="M3 18h9l3-4 4 9 3-5h11"/></g><circle cx="29" cy="7" r="3" fill="#7cb9ff"/></svg><b data-en="Sicheol Pyo">표시철</b><span lang="en">SICHEOL PYO</span></a>
+<nav aria-label="주요 메뉴"><a href="#projects" data-en="Projects">프로젝트</a><a href="#career" data-en="Experience">경력</a><a href="#skills" data-en="Skills">역량</a><a class="gh" aria-label="GitHub 프로필" href="https://github.com/Sicheol-Pyo"><svg width="19" height="19"><use href="#git"/></svg><span>GitHub</span></a><button class="lang" id="language" type="button" aria-label="Switch to English"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.45"><circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.7" ry="8"/><path d="M2 10h16"/></svg><span>EN</span></button></nav>
+</div>
+<div class="wrap intro">
+<canvas id="helix" aria-hidden="true"></canvas>
+<div class="copy"><div class="kicker">HEALTHCARE DATA &amp; AI</div>
+<h1 data-en="I identify clinical challenges<br>and design <em>AI solutions.</em>">의료 현장의 문제를 발견하고,<br><em>AI로 해결하는 방법</em>을 설계합니다.</h1>
+<p data-en="Over eight years, I worked with researchers to resolve data issues across 39 clinical studies. I now design workflows that tell reviewers when to check AI results and what to look for.">8년간 임상연구 39건에 참여하며 연구자와 함께 데이터 오류를 해결했습니다. 지금은 그 경험을 바탕으로 AI의 결과를 사람이 언제, 어떻게 검토할지 설계합니다.</p>
+<div class="actions"><a class="btn primary" href="#projects"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg><span data-en="View projects">프로젝트 보기</span></a><a class="btn secondary" href="mailto:gogumagoon@naver.com"><svg width="21" height="21"><use href="#mail"/></svg><span data-en="Contact me">연락하기</span></a></div></div>
+</div></header>
+<main>
+<section class="wrap section" id="projects"><div class="row"><h2><span data-en="Projects">프로젝트</span><small id="count" aria-live="polite">7</small></h2><div class="filter" role="group" aria-label="분야별 프로젝트 필터">
+<button aria-pressed="true" data-filter="all" data-en="All">전체</button><button aria-pressed="false" data-filter="health" data-en="Health &amp; AI">의료·AI</button><button aria-pressed="false" data-filter="analysis" data-en="Analytics">데이터 분석</button><button aria-pressed="false" data-filter="contest" data-en="Competition">공모전</button>
+</div></div>
+<div id="cards" class="cards"></div>
+<noscript><a href="https://github.com/Sicheol-Pyo/Portfolio">GitHub에서 프로젝트 목록과 결과를 읽어 보세요.</a></noscript></section>
+<section class="section alt" id="career"><div class="cols wrap"><div><h2 data-en="Clinical research">임상연구 경력</h2><p class="stat"><strong data-en="6 years 6 months">6년 6개월</strong> <span data-en="in clinical data management">임상 데이터 관리</span></p><p class="muted" data-en="I began by coordinating trials at a hospital. At two contract research organizations, I went on to manage clinical data and lead projects.">병원에서 임상시험을 지원한 뒤 임상시험수탁기관에서 데이터 관리와 프로젝트 리딩을 맡았습니다.</p><p class="muted" style="margin-top:16px"><span data-en="BS in Nursing · Registered Nurse, Korea">간호학 학사 · 간호사 면허</span><br>Certified MedDRA Coder</p></div>
+<div>
+<div class="job"><time>2024.01 – 2026.05</time><div><h3>DreamCIS</h3><p data-en="I joined as a Clinical Data Associate. In December 2024, I took on project leadership, coordinating timelines, data quality and risk.">임상 데이터 담당자(CDA)로 시작해 2024년 12월부터 프로젝트 리더(CDPL)로 일정과 데이터 품질, 위험을 조율했습니다.</p></div></div>
+<div class="job"><time>2019.11 – 2023.11</time><div><h3>PROCURATIO</h3><p data-en="As a Clinical Data Manager, I managed how study data was collected and checked its quality. I contributed to two government-funded research projects.">임상 데이터 관리자로 데이터 수집 구조를 관리하고 연구 자료의 품질을 검증했습니다. 국가 R&amp;D 과제 2건에 참여했습니다.</p></div></div>
+<div class="job"><time>2018.02 – 2019.10</time><div><h3 data-en="Asan Medical Center">서울아산병원</h3><p data-en="As a Clinical Research Coordinator, I worked with investigators, participants and sponsors to keep trials running smoothly.">임상연구코디네이터(CRC)로 연구자와 참여자, 의뢰자 사이에서 임상시험 진행을 지원했습니다.</p></div></div>
+<div class="research"><h3 data-en="Government-funded research">국가 R&amp;D 참여 과제</h3><a href="https://scienceon.kisti.re.kr/srch/selectPORSrchReport.do?cn=TRKO202300014605" data-en="Standardizing clinical databases across brain disorder cohorts">뇌질환 코호트 연계활용을 위한 임상연구 DB 표준화 연구</a><p class="muted" data-en="I managed data collection and storage structures and checked data quality before statistical analysis.">데이터 수집·저장 구조 관리와 통계 분석 전 품질 검증</p><a href="https://scienceon.kisti.re.kr/srch/selectPORSrchReport.do?cn=TRKO202300025206" data-en="ProCareNote · Adverse event management">이상반응 관리 솔루션 프로케어노트</a><p class="muted" data-en="I managed the database and checked adverse event data for integration with electronic case report forms (eCRFs).">전자증례기록서(eCRF) 연동을 위한 DB 관리와 이상반응 데이터 검증</p></div>
+</div></div></section>
+<section class="section wrap cols" id="skills"><div><h2 data-en="Skills and training">기술과 학습</h2><p class="muted" style="margin:20px 0 12px" data-en="AIFFEL Data Intelligence · Cohort 1">AIFFEL 데이터인텔리전스 1기</p><a class="textlink" href="https://github.com/Sicheol-Pyo/ai-data-bootcamp" data-en="Analysis notebooks and reports">실습 노트와 보고서</a></div>
+<div class="skills"><div><h3 data-en="Analysis and visualization">분석과 시각화</h3><p data-en="I use Python, pandas and SQL to work with data, regression and statistical tests to assess hypotheses, and Plotly and HTML dashboards to communicate results.">Python, pandas, SQL로 데이터를 다루고 회귀 분석과 통계 검정으로 가설을 검토합니다. Plotly와 HTML 대시보드로 결과를 전달합니다.</p></div>
+<div><h3 data-en="Model evaluation">모델 평가</h3><p data-en="In team projects using LightGBM, Chronos-2 and BERTopic, I checked evaluation samples and denominators, examined confidence intervals and reviewed rolling backtests.">LightGBM, Chronos-2, BERTopic을 활용한 팀 프로젝트에서 평가 표본과 분모를 구분하고, 신뢰구간과 시간순 백테스트로 성능을 살펴봤습니다.</p></div>
+<div><h3 data-en="Working with AI tools">AI와 협업하는 방식</h3><p data-en="I define the task, data boundaries and review criteria before using Claude Code or Codex. I compare results with source records and flag decisions that need human review.">Claude Code와 Codex에 목적과 데이터 취급 범위를 먼저 전달합니다. 분석 뒤에는 원본과 산출표를 대조하고 사람이 직접 검토할 항목을 기록합니다.</p></div></div></section>
+</main>
+<footer><div class="wrap foot"><div><h2 data-en="Sicheol Pyo">표시철</h2><p data-en="Clinical data management · Healthcare AI planning">임상 데이터 관리 · 헬스케어 AI·AX 솔루션 기획</p></div><div class="links"><a href="mailto:gogumagoon@naver.com"><svg width="21" height="21"><use href="#mail"/></svg>gogumagoon@naver.com</a><a href="https://github.com/Sicheol-Pyo/Portfolio"><svg width="20" height="20"><use href="#git"/></svg>GitHub</a></div></div></footer>
+<dialog id="detail" aria-labelledby="project-title">
+ <div class="dialogbar">
+   <div class="case-top"><span class="project-mark" aria-hidden="true"></span><span id="category"></span></div>
+   <div class="case-nav">
+     <button type="button" id="caseLang" class="subtle">EN</button>
+     <button type="button" id="prev" class="subtle" data-en="Prev">이전</button>
+     <span id="position"></span>
+     <button type="button" id="next" class="subtle" data-en="Next">다음</button>
+     <button type="button" class="close" aria-label="닫기" autofocus><svg width="21" height="21" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
+   </div>
+ </div>
+ <div id="panel"></div>
+</dialog>
+<script>
+// Background artwork is decorative and does not encode participant data.
+function drawHelix(){
+ const c=document.querySelector('#helix'),w=c.clientWidth,h=c.clientHeight;
+ if(!w||!h)return;
+ const px=Math.min(devicePixelRatio||1,2);
+ c.width=w*px;c.height=h*px;
+ const ctx=c.getContext('2d'),m=Math.min(w/760,h/425);
+ ctx.setTransform(m*px,0,0,m*px,w*px*.55,h*px*.51);
+ let seed=37;
+ const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+ function dot(x,y,r,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+ function line(x,y,X,Y,color,b=1){ctx.strokeStyle=color;ctx.lineWidth=b;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}
+ function glow(x,y,r,color){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'rgba(0,162,220,0)');dot(x,y,r,g)}
+ glow(95,-60,285,'#07638961');glow(-110,75,190,'#1bbda024');
+ for(let i=-6;i<=6;i++)for(let j=-5;j<=5;j++){
+   const x=i*52,y=j*52;
+   line(x-2,y,x+2,y,'#99cfea40',.7);line(x,y-2,x,y+2,'#99cfea40',.7)
+ }
+ for(let i=0;i<790;i++){
+   let x=rnd()*680-340,y=rnd()*520-260,r=rnd()**4*1.4+.32;
+   ctx.globalAlpha=rnd()*.7;dot(x,y,r,i%3?'#6cbefb':'#7bfbeb');
+   if(r>1.56)glow(x,y,9,'#79effe8f')
+ }
+ ctx.globalAlpha=1;
+ // A projected helix, with fine strands, crosslinks and illuminated nodes.
+ ctx.rotate(-.61);
+ const point=(t,a=0,r=1)=>{
+   const angle=t*.0165+1.25+a, depth=Math.sin(angle);
+   const amp=93*r*(1+.055*depth);
+   return [t+depth*17,Math.cos(angle)*amp+7*Math.sin(t/93),depth];
+ };
+ const fade=t=>Math.min(1,Math.max(0,(416-Math.abs(t))/126));
+ const rgb=(s,f)=>'rgba('+s+','+Math.min(1,Math.max(0,f))+')';
+ const colors=['64,247,219','84,161,255'];
+ for(let i=-1;i<=1;i+=2){
+   ctx.beginPath();ctx.ellipse(0,0,314,154,i*.075,0,Math.PI*2);ctx.strokeStyle='#64c6f221';ctx.lineWidth=.7;ctx.stroke();
+ }
+ for(let t=-403;t<408;t+=11){
+   const p=point(t),q=point(t,Math.PI);
+   for(let j=0;j<21;j++){
+     const f=j/21,k=(j+1)/21;
+     const at=u=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];
+     const a=at(f),b=at(k),z=.5+.5*p[2]*(1-f*2);
+     line(...a,...b,rgb(colors[f<.5?0:1],fade(t)*(.18+.47*z)),1.4);
+     if(j%2)dot(...a,.8+z*.8,rgb('150,246,255',fade(t)*(.3+.53*z)));
+   }
+ }
+ for(let side=0;side<2;side++){
+   const col=colors[side],a=side*Math.PI;
+   for(let j=0;j<16;j++){
+     const phase=a+(rnd()-.5)*.25,scale=.90+.20*rnd();
+     for(let t=-410;t<410;t+=4){
+       const p=point(t,phase,scale),q=point(t+4,phase,scale);
+       line(p[0],p[1],q[0],q[1],rgb(col,fade(t)*(.16+.13*p[2])),.85);
+     }
+   }
+   for(let j=0;j<2700;j++){
+     const t=rnd()*810-405,p=point(t,a);
+     const spread=j%8?10:36,x=p[0]+(rnd()+rnd()-1)*spread*2,y=p[1]+(rnd()+rnd()-1)*spread*2;
+     dot(x,y,(.45+rnd()**2*1.6)*(1+p[2]*.32),rgb(j%4?col:'185,251,255',fade(t)*(.45+.31*p[2])*rnd()*1.65));
+   }
+ }
+ const atoms=[];
+ for(let side=0;side<2;side++)for(let t=-403;t<406;t+=11){
+   const p=point(t,side*Math.PI);atoms.push({p,t,side});
+ }
+ for(const {p:[x,y,z],t,side} of atoms.sort((a,b)=>a.p[2]-b.p[2])){
+   const r=(3.7+1.7*z)*(rnd()*.5+.74),col=colors[side];
+   ctx.globalAlpha=fade(t)*(.76+z*.24);
+   glow(x,y,4*r,rgb(col,.5));
+   const g=ctx.createRadialGradient(x-r*.32,y-r*.4,0,x,y,r);
+   g.addColorStop(0,'#f0ffff');g.addColorStop(.35,rgb(col,1));g.addColorStop(1,side?'#175bce':'#038493');
+   dot(x,y,r,g);
+ }
+ ctx.globalAlpha=1;
+}
+drawHelix();let refresh;
+window.addEventListener('resize',()=>{clearTimeout(refresh);refresh=setTimeout(drawHelix,120)});
+
+const $=s=>document.querySelector(s);
+const root='https://github.com/Sicheol-Pyo/Aiffel_Project_';
+const dashboard='https://sicheol-pyo.github.io/Aiffel_Project_2/starbucks_offer_dashboard.html';
+const review=root+'4/blob/main/01_Project_4/06_validation/reports/06_validation_04_eval.md?plain=1#L189-L204';
+
+// Each entry pairs the Korean and English versions of the same case study.
+let en=new URLSearchParams(location.search).get('lang')==='en';
+const tr=(k,e)=>en?e:k;
+const items=[
+ {id:'checkup',type:'health',accent:'#1260a4',tint:'#e6f3ff',
+  label:['AIFFEL 최종 프로젝트 · 진행 중','AIFFEL capstone · In progress'],
+  title:['모두의 건강검진','Health screening beyond BMI'],
+  tags:[['LightGBM','모델 평가'],['LightGBM','Model evaluation']],
+  q:['BMI만 볼 때보다 기초정보를 더했을 때 어떤 검사에서 이상 소견을 더 잘 구별했을까요?', 'Which screening results were easier to flag when we used more than BMI?'],
+  role:['검사별 분석 대상과 모델 평가 기준을 검토했습니다. 대시보드에서 검사마다 달라지는 표본 수와 비교 기준을 확인하고 발표자료를 준비하고 있습니다.', 'I reviewed which participants to include and how to evaluate the models for each test. I checked the dashboard’s sample sizes and comparisons and am preparing the presentation.'],
+  result:['팀은 BMI 단독 모델과 연령대·성별·신장·체중·허리둘레·흡연·음주 정보를 쓰는 모델을 비교했습니다. 검증 표본에서 네 검사 모두 구별 능력이 높아졌고, 혈당에서 차이가 가장 컸습니다.', 'We compared BMI alone with age group, sex, height, weight, waist circumference, smoking and alcohol use. The seven inputs improved discrimination on all four validation samples, with the largest gain for blood glucose.'],
+  limit:['이미 검진을 받은 사람의 검증 표본에서 얻은 결과입니다. 지질 검사는 해당 검사 수검자만 포함했습니다. 진단 성능과 미수검자의 검진 참여 효과는 평가하지 않았습니다.', 'The validation samples included people who had already been screened. The lipid analysis included only those tested. We did not assess diagnostic performance or changes in screening attendance.'],
+  source:['국민건강보험공단 2023 건강검진정보 · 팀 검증 표본','2023 National Health Insurance Service screening data · Team validation samples']
+ },
+ {id:'insurance',type:'health',accent:'#007667',tint:'#e0f5ee',
+  label:['AIFFEL 최종 프로젝트 · 진행 중','AIFFEL capstone · In progress'],
+  title:['실손보험 5세대 전환 분석','Comparing health insurance plans'],
+  tags:[['한국의료패널','시나리오 분석'],['Korea Health Panel','Scenarios']],
+  q:['보험료 할인이 끝나면 실손보험 전환의 손익은 어떻게 달라질까요?', 'Would switching to a fifth-generation indemnity plan still save money after the premium discount ends?'],
+  role:['의료비 지출과 보험금 청구·수령을 나눠 집계한 자료와 모델링 결과를 점검했습니다. 소비자가 두 시점을 비교하는 화면과 용어도 검토했습니다.', 'I checked the data and model results for medical spending, claims and payouts. I also reviewed the wording and layout of the tool people use to compare time periods.'],
+  result:['팀은 한국의료패널을 바탕으로 다음 해 보험금 수령 여부와 수령액을 나누어 모델링했습니다. 화면에서는 연간 보험료 절감액에서 예상 보장 축소액을 뺀 값을 비교합니다.', 'Our team used the Korea Health Panel to model whether a person would receive a payout next year and how much they would receive. This example subtracts the estimated loss in benefits from annual premium savings.'],
+  limit:['교육용 가정입니다. 실제 가입자 자료나 보험료를 사용하지 않았습니다. 계약별 조건이 다르므로 이 예시로 개인의 전환 여부를 판단할 수 없습니다.', 'The example uses hypothetical amounts and no individual records. Actual terms vary by policy. This illustration cannot determine whether someone should switch plans.'],
+  source:['팀 발표용 가상 사례 · 모든 금액은 연간 기준','Illustrative scenario · Annual amounts in Korean won']
+ },
+ {id:'calls',type:'health',accent:'#6144aa',tint:'#efebff',
+  label:['AIFFEL · 텍스트 분석','AIFFEL · Text analysis'],
+  title:['질병관리청 민원 분류','Classifying public health calls'],
+  tags:[['BERTopic','로컬 LLM','라벨 검증'],['BERTopic','Local LLM','Label review']],
+  q:['전체 일치율이 그대로인데도 22건의 판정이 달라진 이유는 무엇일까요?', 'How did the agreement rate stay the same when reviewers changed 22 decisions?'],
+  role:['통화 원문을 외부로 전송하지 않도록 로컬 LLM 실행 방식을 비교했습니다. PC 사양을 점검하고 입력 항목을 확인하는 분류 화면을 구현했습니다.', 'I compared local LLM setups to keep call transcripts on the device. I built the interface for checking hardware and confirming input fields before classification.'],
+  result:['팀은 17,642통화를 분석했습니다. AI 초안이 평가에 섞인 것을 발견해 144건을 다시 라벨링했고 31건의 코드가 바뀌었습니다. 모델과 일치하던 11건과 불일치하던 11건이 서로 반대 방향으로 바뀌었습니다.', 'Our team analyzed 17,642 calls. After spotting unreviewed AI drafts, we relabeled 144 calls and changed 31 codes. Eleven matches became mismatches, and eleven mismatches became matches.'],
+  limit:['한 명이 초안을 본 뒤 재검토했습니다. 세부 코드 일치율의 95% 신뢰구간 하한은 69.9%로 목표 70%에 미달했습니다. 이 결과는 BERTopic 단독 평가에 해당합니다.', 'One reviewer had previously seen the draft labels. The lower bound of the 95% confidence interval for detailed agreement was 69.9%, below the 70% target. These results cover BERTopic alone.'],
+  source:['재라벨링 검증표 · 신규 표본 150건 중 코드 배정 138건','Label audit · 138 of 150 sampled calls received a code'],
+  links:[['검증표 보기','Label audit',review],['GitHub','GitHub',root+'4']]
+ },
+ {id:'offer',type:'analysis',accent:'#087357',tint:'#e6f4ec',
+  label:['AIFFEL · 고객 분석','AIFFEL · Customer analytics'],
+  title:['스타벅스 오퍼 분석','Starbucks offer completion'],
+  tags:[['로지스틱 회귀','대시보드'],['Logistic regression','Dashboard']],
+  q:['할인과 1+1 오퍼의 완료율은 발송과 열람 중 어디를 기준으로 잡느냐에 따라 얼마나 달라질까요?', 'How do discount and buy-one-get-one offers compare when we count only offers people opened?'],
+  role:['팀장으로 가설과 분석 지표를 정하고 통계 검증과 대시보드 설계, 최종 발표를 맡았습니다.', 'I led the team, defined hypotheses and metrics, ran statistical tests, designed the dashboard and presented our findings.'],
+  result:['가상 고객 17,000명의 기록으로 가설 12개를 검토했습니다. 할인 오퍼와 1+1 오퍼의 완료율 차이는 전체 발송 기준 7.26%p에서 열람한 오퍼 기준 14.93%p로 커졌습니다.', 'We tested 12 hypotheses using simulated records for 17,000 customers. The gap between discount and buy-one-get-one offers grew from 7.26 percentage points across all deliveries to 14.93 among opened offers.'],
+  limit:['평소 구매가 섞일 수 있어 관찰된 차이를 프로모션 효과로 단정하기 어렵습니다. 메시지와 오퍼 유형을 각각 바꾸는 A/B 테스트를 제안했습니다.', 'Routine purchases may count as completions. I proposed A/B tests that vary messaging and offer type separately to measure their effects.'],
+  source:['스타벅스 시뮬레이션 데이터 · 발송 76,277건 중 두 유형','Simulated Starbucks offers · Two of the three types sent across 76,277 deliveries'],
+  links:[['대시보드 열기','Open dashboard',dashboard],['원본 차트','Original chart',root+'2/blob/main/'+encodeURIComponent('시각화 자료')+'/offer_type_completion.png'],['GitHub','GitHub',root+'2']]
+ },
+ {id:'palace',type:'analysis',accent:'#9c4c1b',tint:'#fff1df',
+  label:['AIFFEL · 시계열 분석','AIFFEL · Forecasting'],
+  title:['궁·능 관람객 예측과 인력 배치','Staffing historic sites'],
+  tags:[['Chronos-2','백테스트'],['Chronos-2','Backtesting']],
+  q:['인력이 부족할 때 드는 비용이 남을 때보다 네 배라면 몇 명을 배치해야 할까요?', 'How should staffing change when a shortage costs four times as much as a surplus?'],
+  role:['관람객 자료를 전처리하고 공휴일과 무료개방일 등 예측 시점에 알 수 있는 변수를 설계했습니다. 팀 결과를 최종 발표했습니다.', 'I prepared visitor data, designed features known in advance, including holidays and free-entry dates, and presented our results.'],
+  result:['팀은 궁·능 23곳의 14일 앞 관람객 수를 예측했습니다. 2025년 27개 시점에서 14개 모델을 비교하고, 인력 부족을 줄이기 위해 예측 분포의 80번째 백분위수(q80)를 배치 기준으로 정했습니다.', 'We forecast visitor counts 14 days ahead for 23 heritage sites. We compared 14 models at 27 forecast dates in 2025 and used the 80th percentile (q80) to plan for busy days.'],
+  limit:['1인·일 기준으로 인력 부족은 60만 원, 초과 배치는 15만 원으로 가정했습니다. 비용과 필요 인원은 모의 계산 결과이며 실제 지출이나 근무표를 뜻하지 않습니다.', 'We assumed ₩600,000 per staff-day of shortage and ₩150,000 per staff-day of surplus. Estimated costs and staffing levels are simulation results.'],
+  source:['국가유산청 관람객 자료 · 2025년 백테스트 및 2026년 1월 배치안','Korea Heritage Service · 2025 backtests and January 2026 staffing estimates'],
+  links:[['비용 비교표','Cost data',root+'3/blob/main/outputs/final_operational_delivery/tables/07_fva_cost_comparison.csv'],['원본 차트','Original chart',root+'3/blob/main/outputs/final_operational_delivery/figures/14_staffing_2026_daily.png'],['GitHub','GitHub',root+'3']]
+ },
+ {id:'climate',type:'contest',accent:'#006e88',tint:'#e0f4fa',
+  label:['2026 빅콘테스트 · 참가작','2026 BigContest · Entry'],
+  title:['기후위기와 서울 생활상권','Flood exposure in Seoul'],
+  tags:[['공간 분석','deck.gl'],['Spatial analysis','deck.gl']],
+  q:['서울의 1,568개 상권 중 어느 곳부터 침수 위험을 점검해야 할까요?', 'Which of Seoul’s 1,568 commercial districts should be inspected first for flood exposure?'],
+  role:['기상·소비·지형 자료를 결합하고 통계 검증과 예측 모델링을 진행했습니다. 3D 침수지도를 제작하고 상인 건강안전망을 포함한 보호정책을 제안했습니다.', 'I combined weather, spending and terrain data, tested hypotheses, built a risk model and created a 3D flood map. I proposed support measures for local merchants.'],
+  result:['서울 상권 경계와 2022~2025년 침수흔적을 겹쳐 798곳을 추렸습니다. 노출·민감도·영향 규모를 종합해 현장 우선점검 후보 160곳을 선정했습니다.', 'I overlaid district boundaries with recorded flood extents from 2022 to 2025. Of 798 districts with overlap, I shortlisted 160 for field review based on exposure, sensitivity and potential impact.'],
+  limit:['점검 후보는 법정 위험등급과 구별됩니다. 소비 변화 분석은 강남구와 춘천시 자료에 한정되며 대회 자료와 코드는 공개하지 않습니다.', 'The shortlist has no official risk status. Spending analysis covered only Gangnam and Chuncheon. Competition data and code are excluded.'],
+  source:['2026 빅콘테스트 · 상권별 집계와 소비 데이터 분석','2026 BigContest · District counts and spending analysis']
+ },
+ {id:'food',type:'analysis',accent:'#265595',tint:'#e8f0ff',
+  label:['AIFFEL · 공공데이터','AIFFEL · Public data'],
+  title:['서울 요식업 폐업률 분석','Restaurant closures in Seoul'],
+  tags:[['통계 검정','회귀 분석'],['Statistical tests','Regression']],
+  q:['점포 수가 가장 많이 줄어든 업종은 폐업률도 가장 높았을까요?', 'Did the category that lost the most shops also have the highest closure rate?'],
+  role:['팀장으로 일정을 조율하고 자치구와 상권 유형별 탐색, 통계 검정과 예측 모델링을 맡았습니다.', 'I led the team and handled exploratory analysis, statistical testing and forecasting by district and type of commercial area.'],
+  result:['서울 25개 자치구에서 10개 업종을 비교했습니다. 점포 수는 치킨전문점에서 가장 크게 줄었고 평균 폐업률은 패스트푸드점이 가장 높았습니다. 한식음식점은 유일하게 점포 수가 늘었습니다.', 'We compared ten categories across 25 districts. Chicken shops saw the largest drop in count, while fast-food outlets had the highest average closure rate. Korean restaurants were the only category to grow.'],
+  limit:['다음 분기 폐업률 예측에서 홀드아웃 R²는 0.016에 그쳤습니다. 점포 수가 적으면 몇 건의 폐업으로 비율이 크게 달라져 점포 30개 미만 상권은 별도 모니터링을 제안했습니다.', 'The holdout R² for next-quarter closure rates was 0.016. A few closures can shift rates sharply in small markets, so I proposed separate monitoring for areas with fewer than 30 shops.'],
+  source:['서울시 상권분석서비스 · 2023년 1분기~2025년 4분기','Seoul commercial district data · Q1 2023 to Q4 2025'],
+  links:[['분석 결과 보기','View analysis',root+'1']]
+ }
+];
+// Seven inline illustrations keep the portfolio usable offline.
+function art(id){
+ const themes={
+ checkup:['#113880','#116fa8','#5bf4e6'],insurance:['#07514e','#0e827c','#68ffe0'],calls:['#31246e','#6352ae','#bcadff'],
+ offer:['#09483d','#08774d','#f2d9a1'],palace:['#69362d','#bd7848','#ffdea6'],climate:['#0b3856','#1688a4','#86ecff'],food:['#283d63','#4774ae','#bbdcff']};
+ const [a,b,c]=themes[id];
+ const list=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ let content='';
+ if(id==='checkup'){
+   content=list(6,i=>'<circle cx="231" cy="91" r="'+(30+15*i)+'" opacity=".16"/>')+
+   '<path stroke-width="12" opacity=".14" d="M0 105H122L141 86 160 107 173 107 195 37 220 155 242 81 256 105 274 105 298 95 317 105H400"/><path stroke-width="3.4" stroke-linejoin="round" d="M0 105H122L141 86 160 107 173 107 195 37 220 155 242 81 256 105 274 105 298 95 317 105H400"/><circle cx="195" cy="37" r="5" fill="white"/><circle cx="195" cy="37" r="12" opacity=".5"/>';
+ }else if(id==='insurance'){
+   content=list(8,i=>'<path opacity=".15" d="M'+(13+i*13)+' 185 Q155 20 390 '+(128-i*13)+'"/>')+
+   list(3,i=>'<g transform="translate('+(-38+i*20)+','+(i*4-4)+')"><path fill="'+(i===2?'#1da593':'#187a73')+'" stroke-width="2" opacity="'+(.35+i*.3)+'" d="M207 24 Q236 48 265 49 V85Q265 130 207 157Q149 130 149 85V49Q178 48 207 24Z"/></g>')+
+   '<path d="M182 91l19 20 35-42" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+ }else if(id==='calls'){
+   content=list(63,i=>{let u=Math.sin(i*.71)*Math.sin(i*.135);let h=(8+Math.abs(u)*113)*(1-Math.pow((i-31)/32,4));return '<path d="M'+(i*6+5)+' '+(97-h/2)+'v'+h+'" stroke-width="3" stroke-linecap="round" opacity="'+(.48+Math.abs(u)/2)+'"/>'})+
+   '<path fill="#3d3480" opacity=".85" stroke-width="2" d="M169 48h69a19 19 0 0 1 19 19v43a19 19 0 0 1-19 19h-35l-26 20v-20h-8a19 19 0 0 1-19-19V67a19 19 0 0 1 19-19Z"/>'+list(3,i=>'<circle cx="'+(182+21*i)+'" cy="88" r="5" fill="white"/>');
+ }else if(id==='palace'){
+   content='<circle cx="252" cy="69" r="47" fill="'+c+'" opacity=".8"/>'+list(2,i=>'<path fill="'+a+'" d="M0 145Q90 '+(70+i*40)+' 161 159T390 120V190H0Z" opacity=".6"/>')+
+   '<g fill="'+a+'" stroke-width="2"><path d="M113 115H264V179H113Z"/><path d="M69 96Q135 98 171 67H207Q246 99 310 96L289 114H90Z"/><path d="M105 55Q157 55 175 33H203Q222 54 274 55L259 68H120Z"/></g>'+list(7,i=>'<path d="M'+(124+i*22)+' 116v60"/>');
+ }else if(id==='climate'){
+   content=list(23,i=>'<path stroke-width="1.2" opacity=".6" d="M-10 '+(130+i*4)+'Q90 '+(-40+i*10)+' 168 '+(84+i*6)+'T400 '+(-30+i*10)+'"/>')+'<circle cx="240" cy="93" r="7" fill="white"/><circle cx="240" cy="93" r="19"/><circle cx="240" cy="93" r="33"/>';
+ }else{
+   content=list(12,i=>{let h=24+Math.sin(i*.8)*24+7*i;return '<rect rx="3" fill="'+c+'" opacity=".35" x="'+(20+i*30)+'" y="'+(158-h)+'" width="19" height="'+h+'"/>'})+'<path stroke="white" stroke-width="3" d="m0 123 69-47 66 33 60-44 66 6 97-44"/>'+[[69,76],[135,109],[195,65],[261,71],[358,27]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+a+'" stroke-width="2"/>').join('');
+   if(id==='offer')content+='<path d="M155 63H226L216 149H165Z" fill="#17473c" stroke-width="3"/><path d="M150 63h81l-4-12h-73Z" fill="white"/><circle cx="190" cy="99" r="13" fill="'+c+'"/>';
+ }
+ return '<svg viewBox="0 0 380 177" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g'+id+'" x2="100%" y2="80%"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient><pattern width="22" height="22" id="p'+id+'" patternUnits="userSpaceOnUse"><path stroke="white" stroke-opacity=".085" fill="none" d="M22 0H0V22"/></pattern></defs><rect width="380" height="177" fill="url(#g'+id+')"/><rect width="380" height="177" fill="url(#p'+id+')"/><g stroke="'+c+'" fill="none">'+content+'</g></svg>';
+}
+
+const dialog=$('#detail'),cards=$('#cards');
+let current=null,filter='all',mode=0,loss=35,metric=0;
+const localized=values=>values[en?1:0];
+const number=n=>n.toLocaleString('en-US');
+const main='var(--accent)',other='var(--other)';
+const sourceIcon='<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7V3h4m6 0h4v4M3 13v4h4m6 0h4v-4"/></svg>';
+const selected=()=>items.filter(p=>filter==='all'||filter===p.type);
+function showCards(){
+  const group=selected();
+  $('#count').textContent=group.length;
+  cards.replaceChildren();
+  for(const p of group){
+    const button=document.createElement('button');
+    button.className='card';
+    button.setAttribute('aria-haspopup','dialog');
+    button.dataset.id=p.id;
+    const groupLabel=$(`[data-filter="${p.type}"]`).textContent;
+    button.innerHTML=`<span class="art">${art(p.id)}<span class="badge">${groupLabel}</span><span class="zoom">${sourceIcon}</span></span>
+    <span class="desc"><span class="meta">${localized(p.label)}</span><strong class="title">${localized(p.title)}</strong><span class="summary">${localized(p.q)}</span>
+    <span class="chips">${localized(p.tags).map(t=>`<span>${t}</span>`).join('')}</span></span>`;
+    button.onclick=()=>openProject(p);
+    cards.append(button);
+  }
+}
+function setActive(container,active){
+  [...container.children].forEach(b=>b.setAttribute('aria-pressed',String(b===active)));
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+  filter=b.dataset.filter;
+  setActive(b.parentElement,b);
+  showCards();
+});
+const plot=(content)=>`<div class="plotbox">${content}</div>`;
+const headline=(value,text)=>`<div class="metric-row"><strong>${value}</strong><span>${text}</span></div>`;
+const note=text=>`<p class="insight">${text}</p>`;
+const key=(color,title)=>`<span class="keyitem"><i aria-hidden="true" class="swatch" style="--swatch:${color}"></i>${title}</span>`;
+const bar=(label,value,fraction,color=main)=>`<div class="compareline"><span>${label}</span><b>${value}</b></div><div class="track" aria-hidden="true"><i style="width:${fraction*100}%;background:${color}"></i></div>`;
+const box=(title,tabs,draw)=>{
+  $('#plot-area').innerHTML=`<h3>${title}</h3>${tabs.length?`<div class="segments" role="group" aria-label="${title}">${tabs.map((t,i)=>`<button aria-pressed="${mode===i}">${t}</button>`).join('')}</div>`:''}<div id="figure" aria-live="polite"></div>`;
+  const change=()=>{$('#figure').innerHTML=draw(mode)};
+  document.querySelectorAll('.segments button').forEach((btn,i)=>btn.onclick=()=>{
+    mode=i;setActive(btn.parentElement,btn);change();
+  });
+  change();
+};
+// Changes are computed before rounding each AUROC. Sample sizes vary by test.
+const screening=[
+  ['혈당','Glucose',.6390,.7637,.1247,.1194,.1298,149028],
+  ['혈압','BP',.6517,.7242,.0726,.0691,.0759,149033],
+  ['간기능','Liver',.6897,.7353,.0456,.0432,.0480,149027],
+  ['지질','Lipids',.6156,.6569,.0413,.0376,.0452,50786]
+];
+function drawCheckup(){
+  const x=n=>(n-.6)*500;
+  box(tr('검사별 이상 소견 구별 능력','Detecting abnormal findings'),[],()=>
+    `<div class="key">${key(other,tr('BMI 단독','BMI only'))}${key(main,tr('기초정보 7개','7 inputs'))}</div>`+
+    plot(`<div class="slope axis"><span>AUROC</span><div><span>0.60</span><span>0.70</span><span>0.80</span></div><span style="text-align:right">${tr('차이','Gain')}</span></div>`+
+      screening.map(([ko,eng,a,b,gain],i)=>`<button class="slope slope-row" aria-pressed="${i===metric}" aria-label="${tr(ko,eng==='BP'?'Blood pressure':eng)} ${a.toFixed(4)} / ${b.toFixed(4)}"><span>${tr(ko,eng)}</span>
+       <span class="rail"><i style="left:${x(a)}%;width:${x(b)-x(a)}%"></i></span>
+       <b>+${gain.toFixed(4)}</b></button>`).join(''))+
+    '<div id="score-detail"></div>'+note(tr('검사명을 선택하면 해당 표본의 점수와 차이의 95% 신뢰구간을 볼 수 있습니다.','Select a test to see its validation scores and the 95% confidence interval for the gain.')));
+  function details(){
+    const [ko,eng,a,b,gain,low,high,n]=screening[metric];
+    const label=tr(ko,eng==='BP'?'Blood pressure':eng);
+    $('#score-detail').innerHTML=`<div class="score">${label} · ${tr('검증 표본 '+number(n)+'명','Validation sample of '+number(n))}</div>
+    <p>${tr('BMI 단독','BMI only')} <b>${a.toFixed(4)}</b> &nbsp;·&nbsp; ${tr('기초정보 7개','7 inputs')} <b>${b.toFixed(4)}</b></p>
+    <p>${tr('차이의 95% 신뢰구간','95% CI for the gain')} &nbsp;${low.toFixed(4)} – ${high.toFixed(4)}</p>`;
+  }
+  document.querySelectorAll('.slope-row').forEach((btn,i)=>btn.onclick=()=>{
+    metric=i;
+    document.querySelectorAll('.slope-row').forEach((row,j)=>row.setAttribute('aria-pressed',String(i===j)));
+    details();
+  });
+  details();
+}
+function drawInsurance(){
+  const money=n=>en?'₩'+number(n*10000):n===0?'0원':n+'만 원';
+  const update=()=>{
+    const savings=mode?25:50,net=savings-loss;
+    const signed=(net>0?'+ ':net<0?'− ':'')+money(Math.abs(net));
+    $('#net').style.setProperty('--balance',net<0?'#a34532':net===0?'#435f78':main);
+    $('#loss-value').textContent=money(loss);
+    $('#loss').setAttribute('aria-valuetext',money(loss));
+    $('#savings').textContent=money(savings);
+    $('#net').innerHTML=headline(signed,tr('가상 사례의 연간 차이','Illustrative annual balance'))+
+      `<div class="bidir" aria-hidden="true"><i style="background:var(--balance);left:${50+Math.min(0,net)}%;width:${Math.abs(net)}%"></i></div>
+      <div class="bidir-label"><span>−${money(50)}</span><span>0</span><span>+${money(50)}</span></div>`+
+      note(net===0?tr('보험료 절감액과 보장 축소액이 같습니다.','Premium savings equal the reduction in benefits.'):net>0?tr('보험료 절감액이 보장 축소액보다 큽니다.','Premium savings exceed the reduction in benefits.'):tr('보장 축소액이 보험료 절감액보다 큽니다.','The reduction in benefits exceeds premium savings.'));
+  };
+  const title=tr('할인이 끝나면 달라지는 손익','When the discount ends');
+  $('#plot-area').innerHTML=`<h3>${title}</h3>
+    <div class="segments" role="group" aria-label="${title}"><button>${tr('할인 기간','During discount')}</button><button>${tr('할인 종료 후','After discount')}</button></div>
+    ${plot(`<div class="moneyline">${tr('보험료 절감액','Premium savings')}<b id="savings"></b></div>
+    <label for="loss" class="moneyline">${tr('예상 보장 축소액','Reduction in benefits')}<b id="loss-value"></b></label>
+    <input id="loss" type="range" min="0" max="70" step="5" value="${loss}">`)}
+    <div id="net" aria-live="polite"></div>`;
+  const segments=$('.segments');
+  setActive(segments,segments.children[mode]);
+  [...segments.children].forEach((btn,i)=>btn.onclick=()=>{
+    mode=i;setActive(segments,btn);update();
+  });
+  $('#loss').oninput=e=>{loss=Number(e.target.value);update()};
+  update();
+}
+function drawCalls(){
+  const flow=tr('일치 96건과 불일치 20건은 그대로였고 양쪽에서 11건씩 바뀌었습니다.','96 calls remained matches and 20 remained mismatches. Eleven changed in each direction.');
+  const match=tr('일치','Match'),miss=tr('불일치','Mismatch');
+  box(tr('재검토 전후의 판정 변화','What changed after review'),tr(['판정 이동','재검토 전','재검토 후'],['Changes','Before','After']),i=>{
+    if(i){
+      const count=i===2?128:131;
+      return headline(i===2?'92.8%':'94.9%',tr('대분류 일치율','Broad category agreement'))+
+      plot(bar(tr('세부 코드','Detailed code'),'107 / 138',107/138,other)+bar(tr('대분류','Broad category'),count+' / 138',count/138))+
+      note(tr('세부 코드 일치율은 재검토 전후 모두 77.5%였습니다. 미배정 12건을 불일치로 포함하면 71.3%입니다.','Detailed agreement stayed at 77.5%. Counting the 12 unassigned calls as mismatches gives 71.3%.'));
+    }
+    return plot(`<svg viewBox="0 0 420 217" role="img" class="svgplot" aria-label="${flow}">
+      <g fill="#455869" font-size="16" font-weight="600">
+       <text x="2" y="16">${tr('재검토 전','Before')}</text><text x="418" y="16" text-anchor="end">${tr('재검토 후','After')}</text>
+      </g>
+      <path fill="#8a70cb" opacity=".32" d="M91 35H329V131H91Z"/>
+      <path fill="#90a6bd" opacity=".44" d="M91 187H329V207H91Z"/>
+      <g fill="none" stroke-width="11"><path stroke="#027e83" d="M91 181.5C205 181.5 215 136.5 329 136.5"/><path stroke="#be6836" d="M91 136.5C205 136.5 215 181.5 329 181.5"/></g>
+      <g fill="#6642aa"><rect x="82" y="35" width="9" height="107" rx="3"/><rect x="329" y="35" width="9" height="107" rx="3"/></g>
+      <g fill="#61758b"><rect x="82" y="176" width="9" height="31" rx="3"/><rect x="329" y="176" width="9" height="31" rx="3"/></g>
+      <g fill="#213652" font-size="16" text-anchor="middle">
+      ${[39,381].map(x=>`<text x="${x}" y="78">${match}</text><text x="${x}" y="104" font-weight="700" font-size="23">107</text><text x="${x}" y="185">${miss}</text><text x="${x}" y="207" font-weight="700" font-size="21">31</text>`).join('')}
+      <text x="210" y="88" font-weight="700">${tr('96건 일치 유지','96 stayed matched')}</text>
+      </g></svg>`)+
+      `<div class="key">${key('#be6836',tr('11건이 불일치로','11 became mismatches'))}${key('#027e83',tr('11건이 일치로','11 became matches'))}</div>`+
+      note(tr('22건의 판정이 달라져도 세부 코드 일치율은 <strong>77.5%</strong>로 같았습니다.','Agreement stayed at <strong>77.5%</strong> despite 22 changes.'));
+  });
+}
+
+function drawOffer(){
+  box(tr('오퍼 유형별 완료율','Offer completion rates'),tr(['전체 발송','열람한 오퍼'],['All deliveries','Opened offers']),i=>{
+    const values=i?[[12548,21370],[11057,25250]]:[[17910,30543],[15669,30499]];
+    const rates=values.map(([n,d])=>n/d*100);
+    const pair=values.map(([n,d],j)=>`<div>
+      <div class="ring" style="--value:${rates[j]}%;--tone:${j?'#5776a1':main}"><b>${rates[j].toFixed(2)}%</b></div>
+      <b>${j?tr('1+1','BOGO'):tr('할인','Discount')}</b><small>${number(n)} / ${number(d)}</small></div>`).join('');
+    return plot(`<div class="rings">${pair}</div>`)+
+    headline((rates[0]-rates[1]).toFixed(2)+tr('%p',' pp'),tr('두 유형의 완료율 차이','Difference in completion rates'))+
+    note(i?tr('열람한 오퍼만 보면 두 유형의 차이가 커집니다. 열람하는 고객의 특성이 다를 수 있습니다.','The gap widens among people who opened the offer. The two audiences may differ.'):
+      tr('전체 완료 건수를 전체 발송 건수로 나눴습니다. 대시보드의 상환율에 해당합니다.','This is the redemption rate, calculated as all completions divided by all deliveries.'));
+  });
+}
+function drawPalace(){
+  box(tr('배치 기준과 필요 인원','Staffing models and costs'),tr(['모델과 기준 변경','모델만 변경','14일 배치안'],['Model + rule','Model only','14-day plan']),i=>{
+    if(i<2){
+      const base=i?13.319411275:15.660818525;
+      const adopted=8.576811028605222;
+      const amount=v=>en?'₩'+number(Math.round(v*100))+'M':v.toFixed(2)+'억 원';
+      return headline((100*(1-adopted/base)).toFixed(1)+'%',tr('모의 비용 감소','Lower simulated cost'))+
+      plot(bar(tr('직전 7일 평균','7-day mean')+(i?' · q80':''),amount(base),base/16,other)+
+        bar('Chronos-2 · q80',amount(adopted),adopted/16))+
+      note(i?tr('두 모델에 같은 q80 배치 기준을 적용했습니다. 같은 기준에서 모델만 바꿔도 모의 비용은 4.74억 원 줄었습니다.','Both models use q80. Changing only the forecast model cuts the estimated cost by ₩474 million.'):
+        tr('직전 7일 평균을 그대로 쓰는 방식과 예측 모델에 q80을 적용하는 방식을 비교했습니다.','This compares staffing at the seven-day average with staffing at the forecast’s 80th percentile.'));
+    }
+    const daily=[40,40,43,40,10,29,39,39,39,40,38,10,29,39];
+    return plot(`<svg class="svgplot" viewBox="0 0 450 188" role="img" aria-label="${tr('1월 1일부터 14일까지 일별 권고 인원','Daily recommended staff, January 1–14')} · ${daily.join(', ')}">
+    ${daily.map((n,j)=>`<g transform="translate(${16+j*32},0)"><rect fill="${n===43?'#a54c1b':'#d89a68'}" x="-10" width="20" y="${155-n*3}" height="${n*3}" rx="4"/><text text-anchor="middle" fill="#533319" font-size="15.5" font-weight="700" y="${148-n*3}">${n}</text><text text-anchor="middle" fill="#53657a" font-size="15" y="178">${j+1}</text></g>`).join('')}</svg>`)+
+    headline(tr('475인·일','475'),tr('1월 1~14일 권고 인력 합계','Staff-days from Jan 1 to 14'))+
+    note(tr('2026년 1월 3일은 23개소 합계 43명으로, 14일 중 가장 많은 인력이 필요한 날로 예측했습니다.','January 3, 2026 had the highest projected staffing need, with 43 people across all 23 sites.'));
+  });
+}
+function drawClimate(){
+  box(tr('상권 점검과 결제 감소 위험','District screening and spending risk'),tr(['침수 노출','소비 변화'],['Flood exposure','Spending']),i=>{
+    if(i===1)return headline('+0.043','ROC-AUC')+
+     plot(bar(tr('기준 모형','Baseline'),'0.629',.629,other)+bar(tr('기상 정보 포함','With weather data'),'0.672',.672))+
+     note(tr('강남구와 춘천시의 결제 감소 위험을 시간순으로 평가했습니다. 강수 시간대의 위험을 낮게 추정해 점검 순위에만 활용했습니다.','I tested the model in chronological order. It underestimated risk during rain, so I used its scores only for prioritizing reviews.'));
+    const c=['#026889','#62c4c6','#cadbe3'];
+    // Each dot stands for one district, arranged by group rather than geography.
+    const dots=Array.from({length:1568},(_,n)=>`<circle cx="${3+n%56*6}" cy="${3+Math.floor(n/56)*6}" r="2.2" fill="${c[n<160?0:n<798?1:2]}"/>`).join('');
+    const labels=tr(['우선점검 후보','침수흔적이 있는 나머지 상권','침수흔적이 겹치지 않은 상권'],['Priority review','Other districts with overlap','No recorded overlap']);
+    return plot(`<svg class="dotmap" viewBox="0 0 336 168" role="img" aria-label="${tr('점 하나는 서울 상권 한 곳','Each dot is one Seoul district')}">${dots}</svg>`)+
+    `<div class="key">${labels.map((title,j)=>`<div class="dotkey">${key(c[j],title)}<b>${[160,638,770][j]}${tr('곳','')}</b></div>`).join('')}</div>`+
+    note(tr('점 하나가 상권 한 곳입니다. 1,568곳 중 침수흔적과 겹친 798곳을 검토해 약 20%인 160곳을 추렸습니다.','Each dot represents one district. Of 1,568 districts, 798 overlapped a recorded flood area. About 20% of those were shortlisted.'));
+  });
+}
+function drawFood(){
+  box(tr('점포 수와 폐업률의 차이','Shop counts and closure rates'),tr(['점포 수 증감률','평균 폐업률'],['Change in count','Closure rate']),i=>{
+    const labels=tr(['치킨전문점','호프·간이주점','패스트푸드점','한식음식점'],['Chicken shops','Pubs & bars','Fast food','Korean food']);
+    if(i)return plot([4.68,4.12,4.71].map((n,j)=>bar(labels[j],n.toFixed(2)+'%',n/5,j===2?main:other)).join(''))+
+      note(tr('세 업종의 평균 폐업률입니다. 패스트푸드점이 10개 업종 전체에서 가장 높았습니다.','These are three selected categories. Fast food had the highest average closure rate among all ten.'));
+    return plot([-13.6,-12.8,-8.1,2.3].map((n,j)=>`<div class="miniplot"><span>${labels[j]}</span><div class="bidir" aria-hidden="true"><i style="left:${50+Math.min(0,n)/.30}%;width:${Math.abs(n)/.3}%;background:${n>0?'#007a6a':'#426db4'}"></i></div><b>${n>0?'+':''}${n.toFixed(1)}%</b></div>`).join(''))+
+      note(tr('10개 업종 중 4개를 표시했습니다. 점포 수는 신규 개업과 폐업의 영향을 모두 받습니다.','Four of ten categories are shown. Both openings and closures affect the total number of shops.'));
+  });
+}
+const renderers={checkup:drawCheckup,insurance:drawInsurance,calls:drawCalls,offer:drawOffer,palace:drawPalace,climate:drawClimate,food:drawFood};
+function display(){
+  const p=current;
+  dialog.style.setProperty('--accent',p.accent);
+  dialog.style.setProperty('--tint',p.tint);
+  $('#category').textContent=localized(p.label);
+  $('#position').textContent=(selected().indexOf(p)+1)+' / '+selected().length;
+  const links=(p.links||[]).map(([ko,eng,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${tr(ko,eng)}</a>`).join('');
+  $('#panel').innerHTML=`<article class="casestudy">
+    <div class="case-summary"><h2 id="project-title">${localized(p.title)}</h2><p class="case-q">${localized(p.q)}</p></div>
+    <figure class="visual"><div id="plot-area"></div><figcaption class="source">${localized(p.source)}</figcaption></figure>
+    <div class="case-text"><h3>${tr('내가 맡은 일','My role')}</h3><p>${localized(p.role)}</p>
+    <h3>${p.type==='contest'?tr('분석 결과','Findings'):tr('팀 분석 결과','Team findings')}</h3><p>${localized(p.result)}</p>
+    ${links?`<div class="source-links">${links}</div>`:''}</div>
+    <div class="caveat"><h3>${tr('해석 범위','Scope')}</h3><p>${localized(p.limit)}</p></div></article>`;
+  $('#prev').hidden=$('#next').hidden=selected().length<2;
+  renderers[p.id]();
+}
+function openProject(project){
+  current=project;mode=0;loss=35;metric=0;
+  display();
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+}
+function step(direction){
+  const group=selected();
+  openProject(group[(group.indexOf(current)+direction+group.length)%group.length]);
+}
+$('#next').onclick=()=>step(1);
+$('#prev').onclick=()=>step(-1);
+$('.close').onclick=()=>dialog.close();
+dialog.addEventListener('click',event=>{
+  if(event.target!==dialog)return;
+  const r=dialog.getBoundingClientRect();
+  if(event.clientY<r.top||event.clientY>r.bottom||event.clientX<r.left||event.clientX>r.right)dialog.close();
+});
+dialog.addEventListener('close',()=>{
+  if(current){
+    const button=cards.querySelector(`[data-id="${current.id}"]`);
+    current=null;
+    button?.focus({preventScroll:true});
+    button?.scrollIntoView({block:'nearest',behavior:'instant'});
+  }
+});
+const bilingual=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.innerHTML,el.dataset.en]);
+function language(){
+  document.documentElement.lang=tr('ko','en');
+  document.title=tr('표시철 — 임상 데이터와 헬스케어 AI','Sicheol Pyo — Clinical Data & Healthcare AI');
+  $('meta[name="description"]').content=tr('표시철의 임상 데이터 관리 경력과 의료 AI 기획, 분석 프로젝트를 소개합니다.','Explore Sicheol Pyo’s clinical data management experience and healthcare AI projects.');
+  bilingual.forEach(([el,ko,eng])=>{el.innerHTML=tr(ko,eng)});
+  $('#language span').textContent=$('#caseLang').textContent=tr('EN','KO');
+  for(const el of [$('#language'),$('#caseLang')]){
+    el.setAttribute('aria-label',tr('Switch to English','한국어로 전환'));
+    el.lang=tr('en','ko');
+  }
+  $('nav').setAttribute('aria-label',tr('주요 메뉴','Main navigation'));
+  $('.gh').setAttribute('aria-label',tr('GitHub 프로필','GitHub profile'));
+  $('.filter').setAttribute('aria-label',tr('분야별 프로젝트 필터','Project category'));
+  $('.close').setAttribute('aria-label',tr('닫기','Close'));
+  showCards();
+  if(current)display();
+}
+function changeLanguage(){
+  en=!en;
+  const url=new URL(location.href);
+  if(en)url.searchParams.set('lang','en');else url.searchParams.delete('lang');
+  // A local file may disallow changing the query string without navigation.
+  try{history.replaceState(null,'',url.href)}catch{}
+  language();
+}
+$('#language').onclick=$('#caseLang').onclick=changeLanguage;
+language();
+
+</script>
+</body>
+</html>
